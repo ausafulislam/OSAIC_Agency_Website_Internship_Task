@@ -10,16 +10,19 @@ A complete, multi-page creative agency website built with **HTML5, CSS3 and Vani
 |-------|--------|
 | Organization | Devixo Solutions |
 | Program | Web Development Internship Program |
-| Task | OASIC Creative Agency Website |
+| Task | Task 02: OASIC Creative Agency Website |
 | Student | Ausaf Ul Islam |
 | Domain | Web Development |
 
 ## Links
 
 - Live website: add the deployed URL before submission.
-- GitHub repository: add the repository URL before submission.
+- GitHub repository: [OSAIC_Agency_Website_Internship_Task](https://github.com/ausafulislam/OSAIC_Agency_Website_Internship_Task).
+- Submission report: [Devixo_Task_02_OASIC_Report.pdf](Report/Devixo_Task_02_OASIC_Report.pdf).
 - Reference internship portfolio: [devixo-internship-portfolio](https://github.com/ausafulislam/devixo-internship-portfolio).
-- Design system: [oasic_design_system.md](oasic_design_system.md).
+- Design system: [Report/oasic_design_system.md](Report/oasic_design_system.md).
+- Desktop screenshots: [Screenshots/Desktop](Screenshots/Desktop).
+- Mobile screenshots: [Screenshots/Mobile](Screenshots/Mobile).
 - Hero screenshot / social preview: [assets/og-image.png](assets/og-image.png).
 
 ## Stack
@@ -70,7 +73,22 @@ OASIC/
 ├── portfolio.html
 ├── contact.html
 ├── README.md
-├── oasic_design_system.md
+├── Report/
+│   ├── Devixo_Task_02_OASIC_Report.pdf
+│   └── oasic_design_system.md
+├── Screenshots/
+│   ├── Desktop/
+│   │   ├── 01-Home/
+│   │   ├── 02-About/
+│   │   ├── 03-Services/
+│   │   ├── 04-Portfolio/
+│   │   └── 05-Contact/
+│   └── Mobile/
+│       ├── 01-Home/
+│       ├── 02-About/
+│       ├── 03-Services/
+│       ├── 04-Portfolio/
+│       └── 05-Contact/
 ├── css/
 │   ├── main.css
 │   ├── responsive.css
@@ -124,7 +142,9 @@ OASIC/
 - `js/pages/contact.js`: contact form validation and `mailto:` behavior.
 - `assets/og-image.png`: homepage screenshot used in the README and as the Open Graph/Twitter preview image.
 - `assets/video/oasic-showreel.mp4`: bundled showreel played from the home page modal.
-- `oasic_design_system.md`: design-system reference retained for the project.
+- `Report/Devixo_Task_02_OASIC_Report.pdf`: task submission report.
+- `Report/oasic_design_system.md`: design-system reference retained for the project.
+- `Screenshots/Desktop/` and `Screenshots/Mobile/`: full-page and section-level captures for all five pages, including dark mode, mobile drawer, modal, filter and form states.
 
 ## SEO and Social Sharing
 
@@ -156,15 +176,28 @@ Upload the project root to any static host.
 - **GitHub Pages:** push the folder to a repository, then use Settings → Pages → Deploy from a branch.
 - **Netlify:** drag and drop the `OASIC` folder, or connect the repository and publish the project root.
 
-Before going live, replace the placeholder links and convert the social image paths to absolute URLs.
+Before going live, replace the live website placeholder link and convert the social image paths to absolute URLs.
 
 ## Screenshots
 
-| View | Image |
-|------|-------|
-| Home | [OASIC homepage screenshot](assets/og-image.png) |
+| Page | Desktop full page | Mobile full page |
+|------|-------------------|------------------|
+| Home | [Desktop](Screenshots/Desktop/01-Home/00-Full-Page.png) | [Mobile](Screenshots/Mobile/01-Home/00-Full-Page.png) |
+| About | [Desktop](Screenshots/Desktop/02-About/00-Full-Page.png) | [Mobile](Screenshots/Mobile/02-About/00-Full-Page.png) |
+| Services | [Desktop](Screenshots/Desktop/03-Services/00-Full-Page.png) | [Mobile](Screenshots/Mobile/03-Services/00-Full-Page.png) |
+| Portfolio | [Desktop](Screenshots/Desktop/04-Portfolio/00-Full-Page.png) | [Mobile](Screenshots/Mobile/04-Portfolio/00-Full-Page.png) |
+| Contact | [Desktop](Screenshots/Desktop/05-Contact/00-Full-Page.png) | [Mobile](Screenshots/Mobile/05-Contact/00-Full-Page.png) |
 
-The same screenshot is used as the Open Graph and Twitter preview image.
+Additional captures:
+
+- Dark mode: [desktop](Screenshots/Desktop/01-Home/00b-Full-Page-Dark-Mode.png) · [mobile](Screenshots/Mobile/01-Home/00b-Full-Page-Dark-Mode.png)
+- Mobile menu: [drawer open](Screenshots/Mobile/01-Home/02b-Mobile-Menu-Drawer-Open.png)
+- Showreel modal: [desktop](Screenshots/Desktop/01-Home/04b-Showreel-Modal-Open.png) · [mobile](Screenshots/Mobile/01-Home/04b-Showreel-Modal-Open.png)
+- FAQ accordion: [desktop](Screenshots/Desktop/03-Services/04b-FAQ-Accordion-Expanded.png) · [mobile](Screenshots/Mobile/03-Services/04b-FAQ-Accordion-Expanded.png)
+- Project modal: [desktop](Screenshots/Desktop/04-Portfolio/03c-Project-Detail-Modal-Open.png) · [mobile](Screenshots/Mobile/04-Portfolio/03c-Project-Detail-Modal-Open.png)
+- Form validation: [desktop](Screenshots/Desktop/05-Contact/03b-Contact-Form-Validation-Errors.png) · [mobile](Screenshots/Mobile/05-Contact/03b-Contact-Form-Validation-Errors.png)
+
+Section-level captures are available in [Screenshots/Desktop](Screenshots/Desktop) and [Screenshots/Mobile](Screenshots/Mobile). The homepage preview above is [assets/og-image.png](assets/og-image.png), which is also used as the Open Graph and Twitter preview image.
 
 ## Contact
 
@@ -179,4 +212,5 @@ The same screenshot is used as the Open Graph and Twitter preview image.
 - The showreel is bundled locally and opened in an accessible modal with native video controls.
 - Theme starts from the saved choice, then the operating-system preference, then light mode.
 - Fonts are bundled locally as `.woff2` files with system fallbacks.
-- The design-system document is retained as the project reference.
+- The design-system document is retained at `Report/oasic_design_system.md` as the project reference.
+- The task report and desktop/mobile screenshot sets are included for submission review.
