@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — OASIC Creative Agency</title>
+    <meta
+      name="description"
+      content="Selected works by OASIC — branding, web design, mobile app and illustration projects."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Portfolio — OASIC Creative Agency" />
+    <meta
+      property="og:description"
+      content="Selected works by OASIC — branding, web design, mobile app and illustration projects."
+    />
+    <meta
+      property="og:image"
+      content="assets/images/projects/project-kontaco.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var h = document.documentElement;
+        h.classList.add("js");
+        try {
+          if (localStorage.getItem("oasic-theme") === "dark") {
+            h.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <noscript
+      ><style>
+        .loader {
+          display: none !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .faq-a {
+          max-height: none !important;
+        }
+        .main-nav {
+          opacity: 1 !important;
+          visibility: visible !important;
+          pointer-events: auto !important;
+        }
+        .p-overlay {
+          opacity: 1 !important;
+        }
+      </style></noscript
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/pages/portfolio.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body data-page="portfolio">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-num"><span id="loaderNum">0</span><em>%</em></div>
+      <div class="loader-brand"><strong>OASIC</strong> — Creative Agency</div>
+      <div class="loader-track"><i id="loaderBar"></i></div>
+      <div class="loader-status">Loading Experience</div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="OASIC home">
+          <span class="brand-mark" aria-hidden="true"
+            ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 19L19 5M19 5H9M19 5V15"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></span>
+          <span>OASIC</span>
+        </a>
+        <nav class="main-nav" id="mainNav" aria-label="Primary">
+          <a href="index.html" data-page="home">Home</a>
+          <a href="about.html" data-page="about">About</a>
+          <a href="services.html" data-page="services">Services</a>
+          <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+          <a href="contact.html" data-page="contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Switch to dark mode"
+          ></button>
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mainNav"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow reveal">// OUR PROJECT</p>
+          <h1 class="reveal">SELECTED WORKS</h1>
+          <p class="section-lead reveal">
+            A selection of recent collaborations — identities, websites, apps
+            and artwork built to be remembered.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="container"
+        id="projects"
+        aria-labelledby="projectsHeading"
+      >
+        <h2 class="sr-only" id="projectsHeading">Project gallery</h2>
+        <div class="filters reveal" role="group" aria-label="Filter projects">
+          <button class="filter-btn is-active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="branding">Branding</button>
+          <button class="filter-btn" data-filter="web">Web Design</button>
+          <button class="filter-btn" data-filter="mobile">Mobile App</button>
+          <button class="filter-btn" data-filter="illustration">
+            Illustration
+          </button>
+        </div>
+
+        <div class="portfolio-grid">
+          <article
+            class="p-card reveal"
+            id="project-kontaco"
+            data-project="kontaco"
+            data-category="branding"
+            data-title="Kontaco"
+            data-image="assets/images/projects/project-kontaco.jpg"
+            data-description="Real estate identity and campaign for a modern property group — warm, premium and unmistakably architectural."
+          >
+            <button
+              type="button"
+              class="p-media"
+              data-project-open="kontaco"
+              aria-label="View Kontaco project"
+            >
+              <img
+                src="assets/images/projects/project-kontaco.jpg"
+                alt="Kontaco real estate branding"
+                loading="lazy"
+              /><span class="p-overlay"
+                ><span>View Project</span
+                ><span class="p-arrow"
+                  ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M7 17L17 7M17 7H8M17 7V16"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+              ></span>
+            </button>
+            <div class="p-body">
+              <h3>KONTACO</h3>
+              <p class="p-cat">Branding</p>
+              <p>
+                Real estate identity and campaign for a modern property group —
+                warm, premium and unmistakably architectural.
+              </p>
+            </div>
+          </article>
+          <article
+            class="p-card reveal"
+            id="project-roolland"
+            data-project="roolland"
+            data-category="web"
+            data-title="Roolland"
+            data-image="assets/images/projects/project-roolland-website.jpg"
+            data-description="Law firm landing page with a Problem / Solution editorial structure and trust-building stats."
+          >
+            <button
+              type="button"
+              class="p-media"
+              data-project-open="roolland"
+              aria-label="View Roolland project"
+            >
+              <img
+                src="assets/images/projects/project-roolland-website.jpg"
+                alt="Roolland law firm website design — editorial hero with professional portrait"
+                loading="lazy"
+              /><span class="p-overlay"
+                ><span>View Project</span
+                ><span class="p-arrow"
+                  ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M7 17L17 7M17 7H8M17 7V16"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+              ></span>
+            </button>
+            <div class="p-body">
+              <h3>ROOLLAND</h3>
+              <p class="p-cat">Web Design</p>
+              <p>
+                Law firm landing page with a Problem / Solution editorial
+                structure and trust-building stats.
+              </p>
+            </div>
+          </article>
+          <article
+            class="p-card reveal"
+            id="project-ember-roast"
+            data-project="ember-roast"
+            data-category="branding"
+            data-title="Ember Roast"
+            data-image="assets/images/projects/proj-coffee.jpg"
+            data-description="Packaging system for a specialty coffee roaster — matte black bags with a signature orange seal."
+          >
+            <button
+              type="button"
+              class="p-media"
+              data-project-open="ember-roast"
+              aria-label="View Ember Roast project"
+            >
+              <img
+                src="assets/images/projects/proj-coffee.jpg"
+                alt="Coffee brand packaging design"
+                loading="lazy"
+              /><span class="p-overlay"
+                ><span>View Project</span
+                ><span class="p-arrow"
+                  ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M7 17L17 7M17 7H8M17 7V16"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+              ></span>
+            </button>
+            <div class="p-body">
+              <h3>EMBER ROAST</h3>
+              <p class="p-cat">Branding</p>
+              <p>
+                Packaging system for a specialty coffee roaster — matte black
+                bags with a signature orange seal.
+              </p>
+            </div>
+          </article>
+          <article
+            class="p-card reveal"
+            id="project-atelier-noir"
+            data-project="atelier-noir"
+            data-category="web"
+            data-title="Atelier Noir"
+            data-image="assets/images/projects/proj-fashion.jpg"
+            data-description="Minimal e-commerce experience for a fashion label — large imagery, quiet typography, fast checkout."
+          >
+            <button
+              type="button"
+              class="p-media"
+              data-project-open="atelier-noir"
+              aria-label="View Atelier Noir project"
+            >
+              <img
+                src="assets/images/projects/proj-fashion.jpg"
+                alt="Fashion e-commerce website design"
+                loading="lazy"
+              /><span class="p-overlay"
+                ><span>View Project</span
+                ><span class="p-arrow"
+                  ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M7 17L17 7M17 7H8M17 7V16"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+              ></span>
+            </button>
+            <div class="p-body">
+              <h3>ATELIER NOIR</h3>
+              <p class="p-cat">Web Design</p>
+              <p>
+                Minimal e-commerce experience for a fashion label — large
+                imagery, quiet typography, fast checkout.
+              </p>
+            </div>
+          </article>
+          <article
+            class="p-card reveal"
+            id="project-pulse-fit"
+            data-project="pulse-fit"
+            data-category="mobile"
+            data-title="Pulse Fit"
+            data-image="assets/images/projects/proj-fitness.jpg"
+            data-description="Fitness tracking app with a dark, high-energy interface and orange progress accents."
+          >
+            <button
+              type="button"
+              class="p-media"
+              data-project-open="pulse-fit"
+              aria-label="View Pulse Fit project"
+            >
+              <img
+                src="assets/images/projects/proj-fitness.jpg"
+                alt="Fitness mobile app interface"
+                loading="lazy"
+              /><span class="p-overlay"
+                ><span>View Project</span
+                ><span class="p-arrow"
+                  ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M7 17L17 7M17 7H8M17 7V16"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+              ></span>
+            </button>
+            <div class="p-body">
+              <h3>PULSE FIT</h3>
+              <p class="p-cat">Mobile App</p>
+              <p>
+                Fitness tracking app with a dark, high-energy interface and
+                orange progress accents.
+              </p>
+            </div>
+          </article>
+          <article
+            class="p-card reveal"
+            id="project-geometric-dreams"
+            data-project="geometric-dreams"
+            data-category="illustration"
+            data-title="Geometric Dreams"
+            data-image="assets/images/projects/proj-illustration.jpg"
+            data-description="Editorial illustration series in orange, black and white for a cultural magazine feature."
+          >
+            <button
+              type="button"
+              class="p-media"
+              data-project-open="geometric-dreams"
+              aria-label="View Geometric Dreams project"
+            >
+              <img
+                src="assets/images/projects/proj-illustration.jpg"
+                alt="Abstract editorial illustration series"
+                loading="lazy"
+              /><span class="p-overlay"
+                ><span>View Project</span
+                ><span class="p-arrow"
+                  ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M7 17L17 7M17 7H8M17 7V16"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+              ></span>
+            </button>
+            <div class="p-body">
+              <h3>GEOMETRIC DREAMS</h3>
+              <p class="p-cat">Illustration</p>
+              <p>
+                Editorial illustration series in orange, black and white for a
+                cultural magazine feature.
+              </p>
+            </div>
+          </article>
+          <article
+            class="p-card reveal"
+            id="project-meridian"
+            data-project="meridian"
+            data-category="branding"
+            data-title="Meridian"
+            data-image="assets/images/projects/proj-watch.jpg"
+            data-description="Luxury watch identity — restrained wordmark, dark packaging and a single orange detail."
+          >
+            <button
+              type="button"
+              class="p-media"
+              data-project-open="meridian"
+              aria-label="View Meridian project"
+            >
+              <img
+                src="assets/images/projects/proj-watch.jpg"
+                alt="Luxury watch brand identity"
+                loading="lazy"
+              /><span class="p-overlay"
+                ><span>View Project</span
+                ><span class="p-arrow"
+                  ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M7 17L17 7M17 7H8M17 7V16"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+              ></span>
+            </button>
+            <div class="p-body">
+              <h3>MERIDIAN</h3>
+              <p class="p-cat">Branding</p>
+              <p>
+                Luxury watch identity — restrained wordmark, dark packaging and
+                a single orange detail.
+              </p>
+            </div>
+          </article>
+          <article
+            class="p-card reveal"
+            id="project-niho-studio"
+            data-project="niho-studio"
+            data-category="web"
+            data-title="Niho Studio"
+            data-image="assets/images/branding/portfolio-4.jpg"
+            data-description="Product campaign site for a lifestyle brand — bold color, generous whitespace, one clear CTA."
+          >
+            <button
+              type="button"
+              class="p-media"
+              data-project-open="niho-studio"
+              aria-label="View Niho Studio project"
+            >
+              <img
+                src="assets/images/branding/portfolio-4.jpg"
+                alt="Branded product campaign website"
+                loading="lazy"
+              /><span class="p-overlay"
+                ><span>View Project</span
+                ><span class="p-arrow"
+                  ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M7 17L17 7M17 7H8M17 7V16"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+              ></span>
+            </button>
+            <div class="p-body">
+              <h3>NIHO STUDIO</h3>
+              <p class="p-cat">Web Design</p>
+              <p>
+                Product campaign site for a lifestyle brand — bold color,
+                generous whitespace, one clear CTA.
+              </p>
+            </div>
+          </article>
+        </div>
+        <p class="portfolio-empty" id="portfolioEmpty" hidden>
+          No projects in this category yet.
+        </p>
+      </section>
+
+      <section class="container featured">
+        <div class="featured-card reveal">
+          <div class="featured-media">
+            <img
+              src="assets/images/projects/project-kontaco.jpg"
+              alt="Featured project — Kontaco"
+              loading="lazy"
+            />
+          </div>
+          <div class="featured-info">
+            <p class="eyebrow">FEATURED PROJECT</p>
+            <h3>KONTACO — THE FUTURE OF HOME LIVING</h3>
+            <p>
+              A complete rebrand for a property group: identity, signage, print
+              and digital. The result is a warm, architectural system that
+              helped Kontaco stand out in a crowded market.
+            </p>
+            <a
+              href="contact.html"
+              class="btn btn--accent"
+              style="width: max-content"
+              >Start a Similar Project</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="container approach">
+        <p class="eyebrow reveal">// PROJECT APPROACH</p>
+        <h2 class="section-title reveal" style="margin-top: 14px">
+          HOW WE DELIVER
+        </h2>
+        <div class="approach-grid reveal">
+          <div class="ap-card">
+            <strong>01 — Discover</strong>
+            <p>
+              We audit your brand, audience and competitors, then define what
+              success looks like in measurable terms.
+            </p>
+          </div>
+          <div class="ap-card">
+            <strong>02 — Design</strong>
+            <p>
+              Concepts are developed in the open — moodboards, type studies and
+              layout explorations, refined with you.
+            </p>
+          </div>
+          <div class="ap-card">
+            <strong>03 — Deliver</strong>
+            <p>
+              Final files, guidelines and a clean handover. We stay available
+              for launch support and iteration.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container reveal">
+          <h2>YOUR PROJECT COULD<br />BE NEXT</h2>
+          <p>Tell us about your brand — we reply within one business day.</p>
+          <a href="contact.html" class="btn btn--accent">Let's Talk Now</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="container footer-top">
+        <div class="footer-left">
+          <p class="footer-brand">OASIC</p>
+          <div class="footer-cta">
+            <h2>
+              COLLABORATE WITH<br />OASIC AND START YOUR<br />DESIGN JOURNEY
+            </h2>
+            <a
+              href="contact.html"
+              class="circle-arrow circle-arrow--orange circle-arrow--lg"
+              aria-label="Start your design journey"
+              ><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7 17L17 7M17 7H8M17 7V16"
+                  stroke="#fff"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="footer-right">
+          <nav class="footer-links" aria-label="Footer">
+            <a href="index.html">Home</a><a href="about.html">About</a
+            ><a href="services.html">Services</a
+            ><a href="portfolio.html">Portfolio</a
+            ><a href="contact.html">Contact</a>
+          </nav>
+          <a class="footer-email" href="mailto:hello@oasic.agency"
+            >hello@oasic.agency</a
+          >
+          <p class="footer-copy">
+            © <span id="year">2023</span> OASIC INC. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+      <div class="footer-giant" aria-hidden="true">OASIC–2023</div>
+    </footer>
+
+    <div
+      class="project-modal"
+      id="projectModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="projectModalTitle"
+      aria-hidden="true"
+    >
+      <div class="project-modal-box">
+        <button
+          class="project-modal-close"
+          id="projectModalClose"
+          aria-label="Close project"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M6 6L18 18M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <div class="project-modal-media">
+          <img id="projectModalImage" alt="" />
+        </div>
+        <div class="project-modal-body">
+          <p class="eyebrow" id="projectModalCategory">Project</p>
+          <h2 id="projectModalTitle">Project</h2>
+          <p id="projectModalDescription"></p>
+          <a href="contact.html" class="btn btn--accent"
+            >Start a Similar Project</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 19V5M12 5L6 11M12 5L18 11"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <script src="js/core.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="js/pages/portfolio.js"></script>
+  </body>
+</html>

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services — OASIC Creative Agency</title>
+    <meta
+      name="description"
+      content="Branding, web design, mobile app, illustration and development services by OASIC."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Services — OASIC Creative Agency" />
+    <meta
+      property="og:description"
+      content="Branding, web design, mobile app, illustration and development services by OASIC."
+    />
+    <meta
+      property="og:image"
+      content="assets/images/services/service-web.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var h = document.documentElement;
+        h.classList.add("js");
+        try {
+          if (localStorage.getItem("oasic-theme") === "dark") {
+            h.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <noscript
+      ><style>
+        .loader {
+          display: none !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .faq-a {
+          max-height: none !important;
+        }
+        .main-nav {
+          opacity: 1 !important;
+          visibility: visible !important;
+          pointer-events: auto !important;
+        }
+      </style></noscript
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/pages/services.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body data-page="services">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-num"><span id="loaderNum">0</span><em>%</em></div>
+      <div class="loader-brand"><strong>OASIC</strong> — Creative Agency</div>
+      <div class="loader-track"><i id="loaderBar"></i></div>
+      <div class="loader-status">Loading Experience</div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="OASIC home">
+          <span class="brand-mark" aria-hidden="true"
+            ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 19L19 5M19 5H9M19 5V15"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></span>
+          <span>OASIC</span>
+        </a>
+        <nav class="main-nav" id="mainNav" aria-label="Primary">
+          <a href="index.html" data-page="home">Home</a>
+          <a href="about.html" data-page="about">About</a>
+          <a href="services.html" data-page="services">Services</a>
+          <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+          <a href="contact.html" data-page="contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Switch to dark mode"
+          ></button>
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mainNav"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow reveal">// OUR SERVICES</p>
+          <h1 class="reveal">OUR AREA OF<br />SPECIALIZATION</h1>
+          <p class="section-lead reveal">
+            Five disciplines, one standard: work that is clear, confident and
+            built to last. Each service is designed to work alone or as part of
+            a complete brand system.
+          </p>
+        </div>
+      </section>
+
+      <section class="container">
+        <article class="service-block reveal" id="branding">
+          <div class="service-visual">
+            <img
+              src="assets/images/branding/portfolio-2.jpg"
+              alt="Logo and branding stationery"
+              loading="lazy"
+            />
+          </div>
+          <div class="service-info">
+            <span class="service-num">01 / SERVICE</span>
+            <h2>Logo &amp; Branding</h2>
+            <p>
+              Identities that feel inevitable. We build logo systems, visual
+              languages and guidelines that keep every touchpoint consistent —
+              from packaging to pitch decks.
+            </p>
+            <ul class="cap-list">
+              <li>Brand identity</li>
+              <li>Logo systems</li>
+              <li>Visual guidelines</li>
+              <li>Brand strategy</li>
+            </ul>
+            <a href="contact.html" class="btn btn--accent"
+              >Start a Brand Project</a
+            >
+          </div>
+        </article>
+
+        <article class="service-block service-block--reverse reveal" id="web">
+          <div class="service-visual">
+            <img
+              src="assets/images/services/service-web.jpg"
+              alt="Web design on laptop"
+              loading="lazy"
+            />
+          </div>
+          <div class="service-info">
+            <span class="service-num">02 / SERVICE</span>
+            <h2>Web Design</h2>
+            <p>
+              Editorial, conversion-focused websites. We design responsive
+              interfaces with strong typography and photography-led layouts that
+              turn visitors into clients.
+            </p>
+            <ul class="cap-list">
+              <li>Website design</li>
+              <li>UI/UX design</li>
+              <li>Landing pages</li>
+              <li>Responsive interfaces</li>
+            </ul>
+            <a href="contact.html" class="btn btn--accent"
+              >Start a Web Project</a
+            >
+          </div>
+        </article>
+
+        <article class="service-block reveal" id="mobile">
+          <div class="service-visual">
+            <img
+              src="assets/images/projects/proj-fitness.jpg"
+              alt="Mobile app interface design"
+              loading="lazy"
+            />
+          </div>
+          <div class="service-info">
+            <span class="service-num">03 / SERVICE</span>
+            <h2>Mobile App</h2>
+            <p>
+              App interfaces that feel effortless. From onboarding to core
+              flows, we design mobile experiences that are fast to learn and a
+              pleasure to use daily.
+            </p>
+            <ul class="cap-list">
+              <li>Mobile UI/UX</li>
+              <li>App interfaces</li>
+              <li>User experience</li>
+              <li>Design systems</li>
+            </ul>
+            <a href="contact.html" class="btn btn--accent"
+              >Start an App Project</a
+            >
+          </div>
+        </article>
+
+        <article
+          class="service-block service-block--reverse reveal"
+          id="illustration"
+        >
+          <div class="service-visual">
+            <img
+              src="assets/images/projects/proj-illustration.jpg"
+              alt="Custom illustration artwork"
+              loading="lazy"
+            />
+          </div>
+          <div class="service-info">
+            <span class="service-num">04 / SERVICE</span>
+            <h2>Illustration</h2>
+            <p>
+              Custom artwork with a point of view. Bold, minimal illustrations
+              that give your brand a distinctive voice across campaigns,
+              packaging and digital.
+            </p>
+            <ul class="cap-list">
+              <li>Custom illustrations</li>
+              <li>Digital artwork</li>
+              <li>Visual storytelling</li>
+              <li>Campaign art</li>
+            </ul>
+            <a href="contact.html" class="btn btn--accent"
+              >Start an Illustration Project</a
+            >
+          </div>
+        </article>
+
+        <article class="service-block reveal" id="development">
+          <div class="service-visual">
+            <img
+              src="assets/images/projects/proj-fashion.jpg"
+              alt="Frontend development on screen"
+              loading="lazy"
+            />
+          </div>
+          <div class="service-info">
+            <span class="service-num">05 / SERVICE</span>
+            <h2>Development</h2>
+            <p>
+              Clean, fast, accessible builds. Hand-coded HTML, CSS and Vanilla
+              JavaScript — no bloat, no frameworks — optimized for performance
+              and SEO.
+            </p>
+            <ul class="cap-list">
+              <li>Frontend development</li>
+              <li>Interactive websites</li>
+              <li>Business websites</li>
+              <li>Website optimization</li>
+            </ul>
+            <a href="contact.html" class="btn btn--accent"
+              >Start a Development Project</a
+            >
+          </div>
+        </article>
+      </section>
+
+      <section class="container service-accordion">
+        <p class="eyebrow reveal">// CREATIVE PROCESS</p>
+        <h2 class="section-title reveal" style="margin: 14px 0 32px">
+          FROM BRIEF TO LAUNCH
+        </h2>
+        <div class="process-mini reveal">
+          <div class="pm-step">
+            <strong>Discover</strong><span>Goals, audience and story.</span>
+          </div>
+          <div class="pm-step">
+            <strong>Strategize</strong><span>Direction and architecture.</span>
+          </div>
+          <div class="pm-step">
+            <strong>Design</strong><span>Concepts and refinement.</span>
+          </div>
+          <div class="pm-step">
+            <strong>Develop</strong><span>Build, test and optimize.</span>
+          </div>
+          <div class="pm-step">
+            <strong>Deliver</strong><span>Launch and handover.</span>
+          </div>
+        </div>
+
+        <p class="eyebrow reveal" style="margin-top: 56px">// FAQ</p>
+        <h2 class="section-title reveal" style="margin: 14px 0 28px">
+          COMMON QUESTIONS
+        </h2>
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              How long does a typical project take?<span class="faq-icon"
+                ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 5V19M5 12H19"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  /></svg
+              ></span>
+            </button>
+            <div class="faq-a">
+              <p>
+                Brand identities typically take 3–5 weeks, websites 4–8 weeks
+                depending on scope. We agree a timeline before starting and
+                update you weekly.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              What do you need from us to start?<span class="faq-icon"
+                ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 5V19M5 12H19"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  /></svg
+              ></span>
+            </button>
+            <div class="faq-a">
+              <p>
+                A short brief, your brand assets if any, and a 30-minute
+                discovery call. We handle the rest — strategy, design and build.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Do you work with startups or enterprises?<span class="faq-icon"
+                ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 5V19M5 12H19"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  /></svg
+              ></span>
+            </button>
+            <div class="faq-a">
+              <p>
+                Both. Our process scales — from a focused landing page for a
+                startup to a full identity system for an established company.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Can you redesign our existing brand?<span class="faq-icon"
+                ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 5V19M5 12H19"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  /></svg
+              ></span>
+            </button>
+            <div class="faq-a">
+              <p>
+                Yes — most of our work is evolution, not revolution. We audit
+                what you have, keep what works, and elevate the rest.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container reveal">
+          <h2>READY TO START YOUR<br />DESIGN JOURNEY?</h2>
+          <p>Tell us about your project — we reply within one business day.</p>
+          <a href="contact.html" class="btn btn--accent">Let's Talk Now</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="container footer-top">
+        <div class="footer-left">
+          <p class="footer-brand">OASIC</p>
+          <div class="footer-cta">
+            <h2>
+              COLLABORATE WITH<br />OASIC AND START YOUR<br />DESIGN JOURNEY
+            </h2>
+            <a
+              href="contact.html"
+              class="circle-arrow circle-arrow--orange circle-arrow--lg"
+              aria-label="Start your design journey"
+              ><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7 17L17 7M17 7H8M17 7V16"
+                  stroke="#fff"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="footer-right">
+          <nav class="footer-links" aria-label="Footer">
+            <a href="index.html">Home</a><a href="about.html">About</a
+            ><a href="services.html">Services</a
+            ><a href="portfolio.html">Portfolio</a
+            ><a href="contact.html">Contact</a>
+          </nav>
+          <a class="footer-email" href="mailto:hello@oasic.agency"
+            >hello@oasic.agency</a
+          >
+          <p class="footer-copy">
+            © <span id="year">2023</span> OASIC INC. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+      <div class="footer-giant" aria-hidden="true">OASIC–2023</div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 19V5M12 5L6 11M12 5L18 11"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <script src="js/core.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="js/pages/services.js"></script>
+  </body>
+</html>

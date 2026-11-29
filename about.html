@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — OASIC Creative Agency</title>
+    <meta
+      name="description"
+      content="Learn about OASIC — a visionary design agency breathing life into ideas."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="About — OASIC Creative Agency" />
+    <meta
+      property="og:description"
+      content="Learn about OASIC — a visionary design agency breathing life into ideas."
+    />
+    <meta property="og:image" content="assets/images/hero/about-hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var h = document.documentElement;
+        h.classList.add("js");
+        try {
+          if (localStorage.getItem("oasic-theme") === "dark") {
+            h.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <noscript
+      ><style>
+        .loader {
+          display: none !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .faq-a {
+          max-height: none !important;
+        }
+        .main-nav {
+          opacity: 1 !important;
+          visibility: visible !important;
+          pointer-events: auto !important;
+        }
+      </style></noscript
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/pages/about.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body data-page="about">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-num"><span id="loaderNum">0</span><em>%</em></div>
+      <div class="loader-brand"><strong>OASIC</strong> — Creative Agency</div>
+      <div class="loader-track"><i id="loaderBar"></i></div>
+      <div class="loader-status">Loading Experience</div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="OASIC home">
+          <span class="brand-mark" aria-hidden="true"
+            ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 19L19 5M19 5H9M19 5V15"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></span>
+          <span>OASIC</span>
+        </a>
+        <nav class="main-nav" id="mainNav" aria-label="Primary">
+          <a href="index.html" data-page="home">Home</a>
+          <a href="about.html" data-page="about">About</a>
+          <a href="services.html" data-page="services">Services</a>
+          <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+          <a href="contact.html" data-page="contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Switch to dark mode"
+          ></button>
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mainNav"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow reveal">// ABOUT OASIC</p>
+          <h1 class="reveal">
+            WE BREATHE LIFE<br />INTO <span class="accent">IDEAS</span>
+          </h1>
+          <p class="typing-line reveal">
+            We craft <span id="typingText">Branding.</span
+            ><span class="typing-caret" aria-hidden="true"></span>
+          </p>
+          <div class="hero-media reveal">
+            <img
+              src="assets/images/hero/about-hero.jpg"
+              alt="OASIC creative team collaborating in studio"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="container intro-grid">
+        <div class="reveal">
+          <p class="eyebrow">// WHO WE ARE</p>
+          <h2 style="margin-top: 14px">A VISIONARY DESIGN AGENCY</h2>
+        </div>
+        <div class="reveal">
+          <p>
+            OASIC is a visionary design agency that breathes life into ideas and
+            transforms them into extraordinary realities. We partner with
+            ambitious brands to create identities, websites and digital
+            experiences that feel inevitable — clear, confident and unmistakably
+            theirs.
+          </p>
+          <p>
+            Our approach is editorial and disciplined: strong typography, honest
+            photography, generous whitespace and one bold accent. Every project
+            starts with listening, then strategy, then craft. We do not chase
+            trends; we build systems that last.
+          </p>
+        </div>
+      </section>
+
+      <section class="container mv-grid">
+        <div class="mv-card reveal">
+          <p class="eyebrow">OUR MISSION</p>
+          <h3>Clarity Through Craft</h3>
+          <p>
+            To give every brand a clear, confident voice — translating complex
+            ideas into simple, beautiful systems that people remember and trust.
+          </p>
+        </div>
+        <div class="mv-card mv-card--dark reveal">
+          <p class="eyebrow">OUR VISION</p>
+          <h3>Design That Endures</h3>
+          <p>
+            To be the creative partner ambitious teams call first — known for
+            taste, rigor and work that still feels fresh years after launch.
+          </p>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="container stats-grid reveal">
+          <div>
+            <div class="stat-num">
+              <span data-count="250">0</span><span>+</span>
+            </div>
+            <p class="stat-label">Completed Projects</p>
+          </div>
+          <div>
+            <div class="stat-num">
+              <span data-count="180">0</span><span>+</span>
+            </div>
+            <p class="stat-label">Happy Clients</p>
+          </div>
+          <div>
+            <div class="stat-num">
+              <span data-count="8">0</span><span>+</span>
+            </div>
+            <p class="stat-label">Years of Experience</p>
+          </div>
+          <div>
+            <div class="stat-num"><span data-count="5">0</span></div>
+            <p class="stat-label">Creative Services</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container process">
+        <p class="eyebrow reveal">// OUR PROCESS</p>
+        <h2 class="section-title reveal" style="margin-top: 14px">
+          HOW WE WORK
+        </h2>
+        <div class="process-steps reveal">
+          <div class="step">
+            <span class="step-num">01</span>
+            <h3>Discover</h3>
+            <p>
+              We listen first — goals, audience, constraints and the story only
+              you can tell.
+            </p>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <h3>Strategize</h3>
+            <p>
+              Positioning, architecture and creative direction agreed before a
+              single pixel.
+            </p>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <h3>Design</h3>
+            <p>
+              Editorial layouts, bold type and photography-led systems, refined
+              in rounds.
+            </p>
+          </div>
+          <div class="step">
+            <span class="step-num">04</span>
+            <h3>Develop</h3>
+            <p>
+              Clean, fast, accessible builds with HTML, CSS and Vanilla
+              JavaScript.
+            </p>
+          </div>
+          <div class="step">
+            <span class="step-num">05</span>
+            <h3>Deliver</h3>
+            <p>
+              Launch support, guidelines and handover so your team can run with
+              it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container team">
+        <p class="eyebrow reveal">// THE TEAM</p>
+        <h2 class="section-title reveal" style="margin-top: 14px">
+          CREATIVE LEADS
+        </h2>
+        <div class="team-grid">
+          <article class="team-card reveal">
+            <img
+              src="assets/images/team/team-1.jpg"
+              alt="Creative director portrait"
+              loading="lazy"
+            />
+            <div class="team-info">
+              <h3>Alex Morgan</h3>
+              <p>Creative Director</p>
+            </div>
+          </article>
+          <article class="team-card reveal">
+            <img
+              src="assets/images/team/team-2.jpg"
+              alt="Lead designer portrait"
+              loading="lazy"
+            />
+            <div class="team-info">
+              <h3>Sofia Reyes</h3>
+              <p>Lead Designer</p>
+            </div>
+          </article>
+          <article class="team-card reveal">
+            <img
+              src="assets/images/team/team-3.jpg"
+              alt="Frontend developer portrait"
+              loading="lazy"
+            />
+            <div class="team-info">
+              <h3>Daniel Kim</h3>
+              <p>Frontend Developer</p>
+            </div>
+          </article>
+          <article class="team-card reveal">
+            <img
+              src="assets/images/team/team-4.jpg"
+              alt="Illustrator portrait"
+              loading="lazy"
+            />
+            <div class="team-info">
+              <h3>Maya Chen</h3>
+              <p>Illustrator</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container reveal">
+          <h2>LET'S BUILD SOMETHING<br />EXTRAORDINARY</h2>
+          <p>Tell us about your project — we reply within one business day.</p>
+          <a href="contact.html" class="btn btn--accent">Start a Project</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="container footer-top">
+        <div class="footer-left">
+          <p class="footer-brand">OASIC</p>
+          <div class="footer-cta">
+            <h2>
+              COLLABORATE WITH<br />OASIC AND START YOUR<br />DESIGN JOURNEY
+            </h2>
+            <a
+              href="contact.html"
+              class="circle-arrow circle-arrow--orange circle-arrow--lg"
+              aria-label="Start your design journey"
+              ><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7 17L17 7M17 7H8M17 7V16"
+                  stroke="#fff"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="footer-right">
+          <nav class="footer-links" aria-label="Footer">
+            <a href="index.html">Home</a><a href="about.html">About</a
+            ><a href="services.html">Services</a
+            ><a href="portfolio.html">Portfolio</a
+            ><a href="contact.html">Contact</a>
+          </nav>
+          <a class="footer-email" href="mailto:hello@oasic.agency"
+            >hello@oasic.agency</a
+          >
+          <p class="footer-copy">
+            © <span id="year">2023</span> OASIC INC. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+      <div class="footer-giant" aria-hidden="true">OASIC–2023</div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 19V5M12 5L6 11M12 5L18 11"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <script src="js/core.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="js/pages/about.js"></script>
+  </body>
+</html>
