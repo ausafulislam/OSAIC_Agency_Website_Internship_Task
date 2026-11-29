@@ -14,21 +14,27 @@
       property="og:description"
       content="Branding, web design, mobile app, illustration and development services by OASIC."
     />
-    <meta
-      property="og:image"
-      content="assets/images/services/service-web.jpg"
-    />
+    <meta property="og:image" content="assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="assets/og-image.png" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <script>
       (function () {
         var h = document.documentElement;
         h.classList.add("js");
+        var stored = null;
         try {
-          if (localStorage.getItem("oasic-theme") === "dark") {
-            h.setAttribute("data-theme", "dark");
-          }
+          stored = localStorage.getItem("oasic-theme");
         } catch (e) {}
+        var prefersDark = false;
+        try {
+          prefersDark =
+            !!window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+        } catch (e) {}
+        if (stored === "dark" || (!stored && prefersDark)) {
+          h.setAttribute("data-theme", "dark");
+        }
         var n = null;
         try {
           n = performance.getEntriesByType("navigation")[0];
@@ -71,7 +77,9 @@
           visibility: visible !important;
           pointer-events: auto !important;
         }
-        .menu-toggle {
+        .menu-toggle,
+        .theme-toggle,
+        .scroll-top {
           display: none !important;
         }
       </style></noscript
@@ -125,7 +133,9 @@
             class="theme-toggle"
             id="themeToggle"
             aria-label="Switch to dark mode"
-          ></button>
+          >
+            <img class="icon icon--moon" src="assets/icons/moon.svg" alt="" aria-hidden="true" width="16" height="16">
+          </button>
           <button
             class="menu-toggle"
             id="menuToggle"
@@ -301,7 +311,7 @@
 
       <section class="container service-accordion">
         <p class="eyebrow reveal">// CREATIVE PROCESS</p>
-        <h2 class="section-title reveal" style="margin: 14px 0 32px">
+        <h2 class="section-title section-title--form-lg reveal">
           FROM BRIEF TO LAUNCH
         </h2>
         <div class="process-mini reveal">
@@ -322,8 +332,8 @@
           </div>
         </div>
 
-        <p class="eyebrow reveal" style="margin-top: 56px">// FAQ</p>
-        <h2 class="section-title reveal" style="margin: 14px 0 28px">
+        <p class="eyebrow eyebrow--faq reveal">// FAQ</p>
+        <h2 class="section-title section-title--form reveal">
           COMMON QUESTIONS
         </h2>
         <div class="faq-list reveal">
@@ -414,11 +424,11 @@
             >hello@oasic.agency</a
           >
           <p class="footer-copy">
-            © <span id="year">2023</span> OASIC INC. All Rights Reserved.
+            © <span id="year">2026</span> OASIC INC. All Rights Reserved.
           </p>
         </div>
       </div>
-      <div class="footer-giant" aria-hidden="true">OASIC–2023</div>
+      <div class="footer-giant" aria-hidden="true">OASIC–2026</div>
     </footer>
 
     <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">

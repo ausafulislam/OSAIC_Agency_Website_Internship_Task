@@ -6,7 +6,7 @@
   if (!form) return;
 
   const success = document.getElementById("formSuccess");
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const emailPattern = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]{2,})+$/;
   const phonePattern = /^[+\d][\d\s().-]{6,24}$/;
   const controls = Array.prototype.slice.call(
     form.querySelectorAll("input, select, textarea"),
@@ -52,9 +52,10 @@
     }
 
     if (input.id === "phone") {
-      const digits = value.replace(/\D/g, "");
+      const main = value.split(/\s*(?:ext|x)\s*/i)[0];
+      const digits = main.replace(/\D/g, "");
       if (
-        !phonePattern.test(value) ||
+        !phonePattern.test(main) ||
         digits.length < 7 ||
         digits.length > 15
       ) {
@@ -128,9 +129,9 @@
 
     if (success) {
       success.textContent =
-        "Thanks — your email app should open with the message ready to send. If it does not, write to " +
+        "Your email app should open with the message ready to send. If it does not, email " +
         recipient +
-        ".";
+        " directly — your message is still in the form.";
       success.classList.add("is-visible");
       if (typeof success.scrollIntoView === "function") {
         try {
@@ -141,10 +142,7 @@
       }
     }
 
-    form.reset();
     clearAllErrors();
-    window.setTimeout(() => {
-      window.location.href = href;
-    }, 120);
+    window.location.href = href;
   });
 })();

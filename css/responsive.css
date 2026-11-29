@@ -51,7 +51,7 @@
       transform 0.32s var(--ease),
       visibility 0.32s;
     box-shadow: -18px 0 50px rgba(0, 0, 0, 0.18);
-    z-index: 100;
+    z-index: 125;
   }
   .main-nav.is-open {
     transform: translateX(0);
@@ -125,9 +125,6 @@
   .footer-giant {
     font-size: clamp(40px, 13vw, 72px);
     letter-spacing: -0.03em;
-  }
-  .faq-q {
-    font-size: 15px;
   }
   .loader-num {
     font-size: clamp(64px, 20vw, 96px);
@@ -205,20 +202,5 @@
   }
   .footer-giant {
     font-size: clamp(30px, 11.5vw, 44px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .reveal,
-  .js .reveal {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }

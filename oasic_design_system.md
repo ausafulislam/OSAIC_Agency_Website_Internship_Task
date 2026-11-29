@@ -179,9 +179,9 @@ Confident, visionary, and concise. Headlines are set in uppercase with minimal p
 
 ## Components
 
-Component implementations live as individual HTML sticker sheet files in
-`components/`. Each file contains the canonical, styled HTML components with
-`<!-- COMPONENT: name -->` comment markers. Read each file before use.
+Reference patterns are listed below. This static build does not include a
+separate `components/` folder; the implemented classes live in `css/main.css`
+and `css/pages/*.css`.
 
 - **Button** → `@components/button.html` — `button-primary`, `button-icon`, `button-with-icon`
 - **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`

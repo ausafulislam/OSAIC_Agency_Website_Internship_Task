@@ -13,28 +13,36 @@
     document.querySelectorAll(".p-card"),
   );
   const empty = document.getElementById("portfolioEmpty");
+  const filterStatus = document.getElementById("filterStatus");
+
+  const setFilter = (cat, selected) => {
+    buttons.forEach((other) => {
+      const active = other === selected;
+      other.classList.toggle("is-active", active);
+      other.setAttribute("aria-pressed", String(active));
+    });
+    let visible = 0;
+    cards.forEach((card) => {
+      const show =
+        cat === "all" || card.getAttribute("data-category") === cat;
+      card.classList.toggle("is-hidden", !show);
+      if (show) visible += 1;
+    });
+    if (empty) empty.hidden = visible !== 0;
+    if (filterStatus) {
+      filterStatus.textContent =
+        visible === 1 ? "1 project shown." : visible + " projects shown.";
+    }
+  };
 
   buttons.forEach((btn) => {
     btn.setAttribute(
       "aria-pressed",
       btn.classList.contains("is-active") ? "true" : "false",
     );
-    btn.addEventListener("click", () => {
-      const cat = btn.getAttribute("data-filter");
-      buttons.forEach((other) => {
-        const active = other === btn;
-        other.classList.toggle("is-active", active);
-        other.setAttribute("aria-pressed", String(active));
-      });
-      let visible = 0;
-      cards.forEach((card) => {
-        const show =
-          cat === "all" || card.getAttribute("data-category") === cat;
-        card.classList.toggle("is-hidden", !show);
-        if (show) visible += 1;
-      });
-      if (empty) empty.hidden = visible !== 0;
-    });
+    btn.addEventListener("click", () =>
+      setFilter(btn.getAttribute("data-filter"), btn),
+    );
   });
 
   const modal = document.getElementById("projectModal");
@@ -44,18 +52,24 @@
   const modalImage = document.getElementById("projectModalImage");
   const closeBtn = document.getElementById("projectModalClose");
   let lastFocus = null;
-  let previousOverflow = "";
-  let hiddenStates = [];
+  const lockScroll =
+    typeof core.lockScroll === "function" ? core.lockScroll : () => {};
+  const unlockScroll =
+    typeof core.unlockScroll === "function" ? core.unlockScroll : () => {};
+  const setBackgroundInert =
+    typeof core.setBackgroundInert === "function"
+      ? core.setBackgroundInert
+      : () => {};
 
   const setHash = (id) => {
     try {
-      const url = location.pathname.split("/").pop() || "portfolio.html";
+      const url = location.pathname.split("/").pop() || "";
       window.history.replaceState(null, "", id ? url + "#project-" + id : url);
     } catch (e) {}
   };
 
   const openProject = (card) => {
-    if (!modal || !card) return;
+    if (!modal || !card || modal.classList.contains("is-open")) return;
     const id = card.getAttribute("data-project");
     const title = card.getAttribute("data-title") || "Project";
     const category = card.getAttribute("data-category") || "Project";
@@ -71,21 +85,10 @@
       modalImage.alt = title + " project image";
     }
 
-    previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    lockScroll("projectModal");
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
-    hiddenStates = Array.prototype.filter
-      .call(
-        document.body.children,
-        (node) => node !== modal && node.tagName !== "SCRIPT",
-      )
-      .map((node) => {
-        const previous = node.getAttribute("aria-hidden");
-        node.setAttribute("aria-hidden", "true");
-        if ("inert" in node) node.inert = true;
-        return [node, previous];
-      });
+    setBackgroundInert(modal, true);
     if (closeBtn) closeBtn.focus();
     if (id) setHash(id);
   };
@@ -94,15 +97,8 @@
     if (!modal || !modal.classList.contains("is-open")) return;
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = previousOverflow;
-    hiddenStates.forEach((item) => {
-      const node = item[0];
-      const previous = item[1];
-      if (previous === null) node.removeAttribute("aria-hidden");
-      else node.setAttribute("aria-hidden", previous);
-      if ("inert" in node) node.inert = false;
-    });
-    hiddenStates = [];
+    setBackgroundInert(modal, false);
+    unlockScroll("projectModal");
     setHash("");
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   };
@@ -137,7 +133,12 @@
     if (hash.indexOf("#project-") !== 0) return;
     const card = findCard(hash.slice("#project-".length));
     if (card) {
-      card.classList.remove("is-hidden");
+      if (modal && modal.classList.contains("is-open")) closeProject();
+      const allButton = buttons.filter((btn) =>
+        btn.getAttribute("data-filter") === "all"
+      )[0];
+      if (allButton) setFilter("all", allButton);
+      else card.classList.remove("is-hidden");
       openProject(card);
       const section = document.getElementById("projects");
       if (section && typeof section.scrollIntoView === "function") {

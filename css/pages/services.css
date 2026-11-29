@@ -140,7 +140,10 @@
     gap: 8px;
   }
   .service-accordion {
-    padding: 52px 0;
+    padding: 52px calc(var(--pad) + 12px);
+  }
+  .service-accordion h2 {
+    overflow-wrap: anywhere;
   }
   .process-mini {
     grid-template-columns: repeat(2, minmax(0, 1fr));

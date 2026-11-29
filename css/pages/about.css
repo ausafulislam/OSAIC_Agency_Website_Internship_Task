@@ -246,10 +246,11 @@
     margin-top: 24px;
   }
   .intro-grid {
-    padding: 40px 0;
+    padding: 40px calc(var(--pad) + 12px);
   }
   .intro-grid h2 {
     font-size: clamp(22px, 6vw, 28px);
+    overflow-wrap: anywhere;
   }
   .intro-grid p {
     font-size: 14px;
@@ -266,7 +267,11 @@
     padding: 48px 0;
   }
   .process {
-    padding: 52px 0;
+    padding: 52px calc(var(--pad) + 12px);
+  }
+  .process h2,
+  .team h2 {
+    overflow-wrap: anywhere;
   }
   .step h3 {
     font-size: 16px;
@@ -275,7 +280,7 @@
     font-size: 12.5px;
   }
   .team {
-    padding-bottom: 52px;
+    padding: 0 calc(var(--pad) + 12px) 52px;
   }
   .team-grid {
     gap: 16px;

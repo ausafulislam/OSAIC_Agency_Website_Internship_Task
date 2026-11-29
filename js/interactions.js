@@ -8,9 +8,37 @@
         ? "auto"
         : "smooth";
 
+  const setPanelState = (item, btn, panel, open) => {
+    item.classList.toggle("is-open", open);
+    panel.setAttribute("aria-hidden", String(!open));
+    if ("inert" in panel) panel.inert = !open;
+    panel
+      .querySelectorAll("a[href], button, input, select, textarea, [tabindex]")
+      .forEach((node) => {
+        if (open) {
+          const previous = node.getAttribute("data-oasic-tabindex");
+          if (previous === "none") node.removeAttribute("tabindex");
+          else if (previous !== null) node.setAttribute("tabindex", previous);
+          node.removeAttribute("data-oasic-tabindex");
+        } else {
+          const previous = node.getAttribute("tabindex");
+          node.setAttribute(
+            "data-oasic-tabindex",
+            previous === null ? "none" : previous,
+          );
+          node.setAttribute("tabindex", "-1");
+        }
+      });
+    panel.style.setProperty(
+      "--faq-height",
+      open ? panel.scrollHeight + "px" : "0px",
+    );
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+  };
+
   const refreshOpenPanels = () => {
     document.querySelectorAll(".faq-item.is-open .faq-a").forEach((panel) => {
-      panel.style.maxHeight = panel.scrollHeight + "px";
+      panel.style.setProperty("--faq-height", panel.scrollHeight + "px");
     });
   };
 
@@ -24,14 +52,10 @@
     btn.setAttribute("aria-controls", panel.id);
     panel.setAttribute("role", "region");
     panel.setAttribute("aria-labelledby", btn.id);
-    panel.setAttribute("aria-hidden", "true");
+    setPanelState(item, btn, panel, item.classList.contains("is-open"));
 
     btn.addEventListener("click", () => {
-      const open = !item.classList.contains("is-open");
-      item.classList.toggle("is-open", open);
-      panel.setAttribute("aria-hidden", String(!open));
-      panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
-      btn.setAttribute("aria-expanded", String(open));
+      setPanelState(item, btn, panel, !item.classList.contains("is-open"));
     });
   });
 
@@ -59,9 +83,17 @@
     themeBtn.addEventListener("click", () => {
       const dark = root.getAttribute("data-theme") === "dark";
       const next = dark ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      if (typeof core.set === "function")
-        core.set("localStorage", "oasic-theme", next);
+      let saved = false;
+      if (typeof core.applyTheme === "function") {
+        saved = core.applyTheme(next, true);
+      } else {
+        root.setAttribute("data-theme", next);
+        if (typeof core.set === "function")
+          saved = core.set("localStorage", "oasic-theme", next);
+      }
+      themeBtn.title = saved
+        ? ""
+        : "Theme cannot be saved in this browser.";
       syncIcon();
     });
   }

@@ -17,18 +17,27 @@
       property="og:description"
       content="OASIC is a visionary design agency that breathes life into ideas and transforms them into extraordinary realities."
     />
-    <meta property="og:image" content="assets/images/hero/hero-poster.jpg" />
+    <meta property="og:image" content="assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="assets/og-image.png" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <script>
       (function () {
         var h = document.documentElement;
         h.classList.add("js");
+        var stored = null;
         try {
-          if (localStorage.getItem("oasic-theme") === "dark") {
-            h.setAttribute("data-theme", "dark");
-          }
+          stored = localStorage.getItem("oasic-theme");
         } catch (e) {}
+        var prefersDark = false;
+        try {
+          prefersDark =
+            !!window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+        } catch (e) {}
+        if (stored === "dark" || (!stored && prefersDark)) {
+          h.setAttribute("data-theme", "dark");
+        }
         var n = null;
         try {
           n = performance.getEntriesByType("navigation")[0];
@@ -71,7 +80,9 @@
           visibility: visible !important;
           pointer-events: auto !important;
         }
-        .menu-toggle {
+        .menu-toggle,
+        .theme-toggle,
+        .scroll-top {
           display: none !important;
         }
       </style></noscript
@@ -125,7 +136,9 @@
             class="theme-toggle"
             id="themeToggle"
             aria-label="Switch to dark mode"
-          ></button>
+          >
+            <img class="icon icon--moon" src="assets/icons/moon.svg" alt="" aria-hidden="true" width="16" height="16">
+          </button>
           <button
             class="menu-toggle"
             id="menuToggle"
@@ -176,7 +189,7 @@
             type="button"
             class="video-frame reveal"
             id="videoFrame"
-            aria-label="Open showreel preview"
+            aria-label="Play OASIC showreel"
             data-video-src="assets/video/oasic-showreel.mp4"
           >
             <img
@@ -329,7 +342,11 @@
               />
             </figure>
           </div>
-          <a href="portfolio.html" class="btn-outline">See our portfolio</a>
+          <a
+            href="portfolio.html"
+            class="btn btn--outline-light agency-cta"
+            >See our portfolio</a
+          >
         </div>
       </section>
 
@@ -472,7 +489,8 @@
             id="showreelVideo"
             controls
             playsinline
-            preload="none"
+            preload="metadata"
+            aria-label="OASIC showreel"
             poster="assets/images/hero/hero-poster.jpg"
           ></video>
         </div>
@@ -514,11 +532,11 @@
             >hello@oasic.agency</a
           >
           <p class="footer-copy">
-            © <span id="year">2023</span> OASIC INC. All Rights Reserved.
+            © <span id="year">2026</span> OASIC INC. All Rights Reserved.
           </p>
         </div>
       </div>
-      <div class="footer-giant" aria-hidden="true">OASIC–2023</div>
+      <div class="footer-giant" aria-hidden="true">OASIC–2026</div>
     </footer>
 
     <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">

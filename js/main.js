@@ -13,19 +13,13 @@
   const bar = document.getElementById("loaderBar");
   const core = window.OASIC || {};
   const reduced = typeof core.reduced === "function" ? core.reduced() : false;
-  let done = false;
-
-  const finish = () => {
-    if (done) return;
-    done = true;
-    window.clearTimeout(safety);
-    window.clearTimeout(timer);
-    loader.classList.add("is-done");
-    loader.setAttribute("aria-hidden", "true");
-    root.classList.remove("is-loading");
-    root.classList.add("is-ready");
-    document.dispatchEvent(new CustomEvent("oasic:loaderdone"));
-  };
+  const finish =
+    typeof core.finishLoader === "function"
+      ? core.finishLoader
+      : () => {
+          root.classList.remove("is-loading");
+          root.classList.add("is-ready");
+        };
 
   const safety = window.setTimeout(finish, 1800);
   let timer = null;
@@ -37,6 +31,7 @@
 
   let n = 0;
   const tick = () => {
+    if (root.classList.contains("is-ready")) return;
     n = Math.min(100, n + Math.ceil(Math.random() * 9));
     if (num) num.textContent = String(n);
     if (bar) bar.style.width = n + "%";

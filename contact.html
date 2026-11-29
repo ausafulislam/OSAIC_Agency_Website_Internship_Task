@@ -14,18 +14,27 @@
       property="og:description"
       content="Contact OASIC to start your design journey — branding, web design, apps and more."
     />
-    <meta property="og:image" content="assets/images/hero/hero-poster.jpg" />
+    <meta property="og:image" content="assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="assets/og-image.png" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <script>
       (function () {
         var h = document.documentElement;
         h.classList.add("js");
+        var stored = null;
         try {
-          if (localStorage.getItem("oasic-theme") === "dark") {
-            h.setAttribute("data-theme", "dark");
-          }
+          stored = localStorage.getItem("oasic-theme");
         } catch (e) {}
+        var prefersDark = false;
+        try {
+          prefersDark =
+            !!window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+        } catch (e) {}
+        if (stored === "dark" || (!stored && prefersDark)) {
+          h.setAttribute("data-theme", "dark");
+        }
         var n = null;
         try {
           n = performance.getEntriesByType("navigation")[0];
@@ -68,11 +77,11 @@
           visibility: visible !important;
           pointer-events: auto !important;
         }
-        .menu-toggle {
+        .menu-toggle,
+        .theme-toggle,
+        .scroll-top,
+        .contact-form {
           display: none !important;
-        }
-        .form-success {
-          display: block !important;
         }
       </style></noscript
     >
@@ -125,7 +134,9 @@
             class="theme-toggle"
             id="themeToggle"
             aria-label="Switch to dark mode"
-          ></button>
+          >
+            <img class="icon icon--moon" src="assets/icons/moon.svg" alt="" aria-hidden="true" width="16" height="16">
+          </button>
           <button
             class="menu-toggle"
             id="menuToggle"
@@ -178,6 +189,9 @@
           class="contact-form reveal"
           id="contactForm"
           data-recipient="hello@oasic.agency"
+          action="mailto:hello@oasic.agency"
+          method="post"
+          enctype="text/plain"
           novalidate
         >
           <div class="form-row">
@@ -249,15 +263,12 @@
               id="message"
               name="message"
               placeholder="Tell us about your project, goals and timeline..."
+              maxlength="2000"
               required
             ></textarea>
             <span class="error" role="alert"></span>
           </div>
-          <button
-            type="submit"
-            class="btn btn--accent"
-            style="width: 100%; justify-content: center"
-          >
+          <button type="submit" class="btn btn--accent btn-block">
             Send Message
           </button>
           <p class="form-note">
@@ -266,11 +277,20 @@
           </p>
           <div class="form-success" id="formSuccess" role="status"></div>
         </form>
+        <noscript>
+          <p class="form-note">
+            JavaScript is off. Please email
+            <a class="text-link" href="mailto:hello@oasic.agency"
+              >hello@oasic.agency</a
+            >
+            with your project details.
+          </p>
+        </noscript>
       </section>
 
       <section class="container faq-section">
         <p class="eyebrow reveal">// FAQ</p>
-        <h2 class="section-title reveal" style="margin: 14px 0 28px">
+        <h2 class="section-title section-title--form reveal">
           BEFORE YOU ASK
         </h2>
         <div class="faq-list reveal">
@@ -283,11 +303,8 @@
               <p>
                 Logo &amp; branding, web design, mobile app design, illustration
                 and frontend development. See our
-                <a
-                  href="services.html"
-                  style="color: var(--accent); font-weight: 700"
-                  >Services page</a
-                >
+                  <a class="text-link" href="services.html">Services page</a>
+
                 for details.
               </p>
             </div>
@@ -371,11 +388,11 @@
             >hello@oasic.agency</a
           >
           <p class="footer-copy">
-            © <span id="year">2023</span> OASIC INC. All Rights Reserved.
+            © <span id="year">2026</span> OASIC INC. All Rights Reserved.
           </p>
         </div>
       </div>
-      <div class="footer-giant" aria-hidden="true">OASIC–2023</div>
+      <div class="footer-giant" aria-hidden="true">OASIC–2026</div>
     </footer>
 
     <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">

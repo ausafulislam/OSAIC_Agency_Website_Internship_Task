@@ -23,20 +23,27 @@
   const placeholder = document.getElementById("videoModalPlaceholder");
   const video = document.getElementById("showreelVideo");
   let lastFocus = null;
-  let previousOverflow = "";
-  let hiddenStates = [];
+  const lockScroll =
+    typeof core.lockScroll === "function" ? core.lockScroll : () => {};
+  const unlockScroll =
+    typeof core.unlockScroll === "function" ? core.unlockScroll : () => {};
+  const setBackgroundInert =
+    typeof core.setBackgroundInert === "function"
+      ? core.setBackgroundInert
+      : () => {};
 
   const openModal = () => {
-    if (!modal) return;
+    if (!modal || modal.classList.contains("is-open")) return;
     lastFocus = document.activeElement;
-    previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    lockScroll("videoModal");
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     const src = frame && frame.getAttribute("data-video-src");
-    const ready = frame && frame.getAttribute("data-video-ready") === "true";
-    if (ready && src && modalMedia && placeholder && video) {
+    if (src && modalMedia && placeholder && video) {
       if (video.getAttribute("src") !== src) video.setAttribute("src", src);
+      try {
+        video.currentTime = 0;
+      } catch (e) {}
       modalMedia.hidden = false;
       placeholder.hidden = true;
       try {
@@ -47,17 +54,7 @@
       if (modalMedia) modalMedia.hidden = true;
       if (placeholder) placeholder.hidden = false;
     }
-    hiddenStates = Array.prototype.filter
-      .call(
-        document.body.children,
-        (node) => node !== modal && node.tagName !== "SCRIPT",
-      )
-      .map((node) => {
-        const previous = node.getAttribute("aria-hidden");
-        node.setAttribute("aria-hidden", "true");
-        if ("inert" in node) node.inert = true;
-        return [node, previous];
-      });
+    setBackgroundInert(modal, true);
     if (closeBtn) closeBtn.focus();
   };
 
@@ -70,15 +67,8 @@
         video.pause();
       } catch (e) {}
     }
-    document.body.style.overflow = previousOverflow;
-    hiddenStates.forEach((item) => {
-      const node = item[0];
-      const previous = item[1];
-      if (previous === null) node.removeAttribute("aria-hidden");
-      else node.setAttribute("aria-hidden", previous);
-      if ("inert" in node) node.inert = false;
-    });
-    hiddenStates = [];
+    setBackgroundInert(modal, false);
+    unlockScroll("videoModal");
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   };
 
@@ -98,28 +88,34 @@
   const rows = Array.prototype.slice.call(
     document.querySelectorAll(".service-row"),
   );
-  const canHover = safeMatch("(hover: hover) and (pointer: fine)");
-  const compact = safeMatch("(max-width: 768px), (hover: none)");
+  const fallbackMedia = (query) => ({
+    get matches() {
+      return safeMatch(query);
+    },
+    addChangeListener: () => () => {},
+  });
+  const hoverQuery =
+    typeof core.media === "function"
+      ? core.media("(hover: hover) and (pointer: fine)")
+      : fallbackMedia("(hover: hover) and (pointer: fine)");
+  const compactQuery =
+    typeof core.media === "function"
+      ? core.media("(max-width: 768px), (hover: none)")
+      : fallbackMedia("(max-width: 768px), (hover: none)");
   const float = document.getElementById("serviceFloat");
   const floatImg = document.getElementById("serviceFloatImg");
   const mobileImg = document.getElementById("serviceMobileImg");
   const mobilePreview = document.getElementById("serviceMobilePreview");
   const mobilePreviewLabel = document.getElementById("servicePreviewLabel");
   const list = document.getElementById("servicesList");
-  const preloads = [];
-
-  rows.forEach((row) => {
-    const src = row.getAttribute("data-image");
-    if (src && src !== "undefined") {
-      const img = new Image();
-      img.src = src;
-      preloads.push(img);
-    }
-  });
 
   const activate = (row) => {
-    rows.forEach((item) => item.classList.remove("is-active"));
+    rows.forEach((item) => {
+      item.classList.remove("is-active");
+      item.setAttribute("aria-pressed", "false");
+    });
     row.classList.add("is-active");
+    row.setAttribute("aria-pressed", "true");
     const src = row.getAttribute("data-image");
     const nameNode = row.querySelector(".service-name");
     const name = nameNode ? nameNode.textContent.trim() : "Service";
@@ -130,7 +126,7 @@
     }
     if (mobilePreviewLabel) mobilePreviewLabel.textContent = name + " preview";
     if (mobilePreview) {
-      mobilePreview.classList.toggle("is-visible", compact);
+      mobilePreview.classList.toggle("is-visible", compactQuery.matches);
     }
   };
 
@@ -163,33 +159,71 @@
       raf = window.requestAnimationFrame(renderFloat);
   };
 
+  const showFloatNearRow = (row) => {
+    if (!float || !hoverQuery.matches) return;
+    const rect = row.getBoundingClientRect();
+    tx = Math.min(rect.right - 20, window.innerWidth - 24);
+    ty = rect.top + rect.height / 2;
+    cx = tx;
+    cy = ty;
+    float.classList.add("is-visible");
+    kick();
+  };
+
   rows.forEach((row) => {
+    row.setAttribute(
+      "aria-pressed",
+      row.classList.contains("is-active") ? "true" : "false",
+    );
     row.addEventListener("click", () => activate(row));
-    row.addEventListener("focus", () => activate(row));
-    if (canHover) {
-      row.addEventListener("mouseenter", (event) => {
-        activate(row);
-        tx = event.clientX;
-        ty = event.clientY;
-        cx = tx;
-        cy = ty;
-        if (float) float.classList.add("is-visible");
-        kick();
-      });
-      row.addEventListener("mousemove", (event) => {
-        tx = event.clientX;
-        ty = event.clientY;
-        kick();
-      });
-    }
+    row.addEventListener("focus", () => {
+      activate(row);
+      showFloatNearRow(row);
+    });
+    row.addEventListener("mouseenter", (event) => {
+      if (!hoverQuery.matches) return;
+      activate(row);
+      tx = event.clientX;
+      ty = event.clientY;
+      cx = tx;
+      cy = ty;
+      if (float) float.classList.add("is-visible");
+      kick();
+    });
+    row.addEventListener("mousemove", (event) => {
+      if (!hoverQuery.matches) return;
+      tx = event.clientX;
+      ty = event.clientY;
+      kick();
+    });
   });
 
-  if (canHover && list && float) {
+  const syncPreviewMode = () => {
+    if (!hoverQuery.matches) {
+      if (float) float.classList.remove("is-visible");
+      if (raf && typeof window.cancelAnimationFrame === "function") {
+        window.cancelAnimationFrame(raf);
+        raf = null;
+      }
+    }
+    if (compactQuery.matches) {
+      const active = list && list.querySelector(".service-row.is-active");
+      if (active) activate(active);
+      else if (mobilePreview) mobilePreview.classList.add("is-visible");
+    } else if (mobilePreview) {
+      mobilePreview.classList.remove("is-visible");
+    }
+  };
+
+  hoverQuery.addChangeListener(syncPreviewMode);
+  compactQuery.addChangeListener(syncPreviewMode);
+
+  if (list && float) {
     list.addEventListener("mouseleave", () =>
       float.classList.remove("is-visible"),
     );
-    float.classList.remove("is-visible");
   }
+  syncPreviewMode();
 
   const testimonials = [
     {

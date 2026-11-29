@@ -84,7 +84,6 @@
         timer = window.setTimeout(step, delay);
       };
       step();
-      window.addEventListener("pagehide", () => window.clearTimeout(timer), { once: true });
     }
   };
 

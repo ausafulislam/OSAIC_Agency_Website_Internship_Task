@@ -8,7 +8,14 @@
   const nav = document.getElementById("mainNav");
   const overlay = document.getElementById("navOverlay");
   const closeButton = document.getElementById("navClose");
-  let lockedScrollY = null;
+  const lockScroll =
+    typeof core.lockScroll === "function" ? core.lockScroll : () => {};
+  const unlockScroll =
+    typeof core.unlockScroll === "function" ? core.unlockScroll : () => {};
+  const setBackgroundInert =
+    typeof core.setBackgroundInert === "function"
+      ? core.setBackgroundInert
+      : () => {};
 
   const focusWithoutScroll = (element) => {
     if (!element) return;
@@ -17,32 +24,6 @@
     } catch (e) {
       element.focus();
     }
-  };
-
-  const lockScroll = () => {
-    lockedScrollY = window.scrollY || root.scrollTop || 0;
-    document.body.style.position = "fixed";
-    document.body.style.top = `-${lockedScrollY}px`;
-    document.body.style.left = "0";
-    document.body.style.right = "0";
-    document.body.style.width = "100%";
-    document.body.classList.add("nav-open");
-  };
-
-  const unlockScroll = () => {
-    if (lockedScrollY === null) return;
-    const y = lockedScrollY;
-    document.body.classList.remove("nav-open");
-    document.body.style.position = "";
-    document.body.style.top = "";
-    document.body.style.left = "";
-    document.body.style.right = "";
-    document.body.style.width = "";
-    lockedScrollY = null;
-    const previousBehavior = root.style.scrollBehavior;
-    root.style.scrollBehavior = "auto";
-    window.scrollTo(0, y);
-    root.style.scrollBehavior = previousBehavior;
   };
 
   const onScroll = () => {
@@ -59,8 +40,11 @@
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
     if (toggleLabel) toggleLabel.textContent = "MENU";
-    unlockScroll();
+    nav.removeAttribute("role");
     nav.removeAttribute("aria-modal");
+    setBackgroundInert(nav, false);
+    document.body.classList.remove("nav-open");
+    unlockScroll("nav");
     if (restoreFocus) focusWithoutScroll(toggle);
   };
 
@@ -72,8 +56,15 @@
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Close menu");
     if (toggleLabel) toggleLabel.textContent = "CLOSE";
+    nav.setAttribute("role", "dialog");
     nav.setAttribute("aria-modal", "true");
-    lockScroll();
+    document.body.classList.add("nav-open");
+    setBackgroundInert(nav, true);
+    if (overlay) {
+      if ("inert" in overlay) overlay.inert = false;
+      overlay.removeAttribute("aria-hidden");
+    }
+    lockScroll("nav");
     const first = closeButton || nav.querySelector("a");
     focusWithoutScroll(first);
   };

@@ -14,18 +14,27 @@
       property="og:description"
       content="Learn about OASIC — a visionary design agency breathing life into ideas."
     />
-    <meta property="og:image" content="assets/images/hero/about-hero.jpg" />
+    <meta property="og:image" content="assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="assets/og-image.png" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <script>
       (function () {
         var h = document.documentElement;
         h.classList.add("js");
+        var stored = null;
         try {
-          if (localStorage.getItem("oasic-theme") === "dark") {
-            h.setAttribute("data-theme", "dark");
-          }
+          stored = localStorage.getItem("oasic-theme");
         } catch (e) {}
+        var prefersDark = false;
+        try {
+          prefersDark =
+            !!window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+        } catch (e) {}
+        if (stored === "dark" || (!stored && prefersDark)) {
+          h.setAttribute("data-theme", "dark");
+        }
         var n = null;
         try {
           n = performance.getEntriesByType("navigation")[0];
@@ -68,7 +77,9 @@
           visibility: visible !important;
           pointer-events: auto !important;
         }
-        .menu-toggle {
+        .menu-toggle,
+        .theme-toggle,
+        .scroll-top {
           display: none !important;
         }
       </style></noscript
@@ -122,7 +133,9 @@
             class="theme-toggle"
             id="themeToggle"
             aria-label="Switch to dark mode"
-          ></button>
+          >
+            <img class="icon icon--moon" src="assets/icons/moon.svg" alt="" aria-hidden="true" width="16" height="16">
+          </button>
           <button
             class="menu-toggle"
             id="menuToggle"
@@ -162,7 +175,7 @@
       <section class="container intro-grid">
         <div class="reveal">
           <p class="eyebrow">// WHO WE ARE</p>
-          <h2 style="margin-top: 14px">A VISIONARY DESIGN AGENCY</h2>
+          <h2 class="section-title--top">A VISIONARY DESIGN AGENCY</h2>
         </div>
         <div class="reveal">
           <p>
@@ -229,7 +242,7 @@
 
       <section class="container process">
         <p class="eyebrow reveal">// OUR PROCESS</p>
-        <h2 class="section-title reveal" style="margin-top: 14px">
+        <h2 class="section-title section-title--top reveal">
           HOW WE WORK
         </h2>
         <div class="process-steps reveal">
@@ -278,7 +291,7 @@
 
       <section class="container team">
         <p class="eyebrow reveal">// THE TEAM</p>
-        <h2 class="section-title reveal" style="margin-top: 14px">
+        <h2 class="section-title section-title--top reveal">
           CREATIVE LEADS
         </h2>
         <div class="team-grid">
@@ -364,11 +377,11 @@
             >hello@oasic.agency</a
           >
           <p class="footer-copy">
-            © <span id="year">2023</span> OASIC INC. All Rights Reserved.
+            © <span id="year">2026</span> OASIC INC. All Rights Reserved.
           </p>
         </div>
       </div>
-      <div class="footer-giant" aria-hidden="true">OASIC–2023</div>
+      <div class="footer-giant" aria-hidden="true">OASIC–2026</div>
     </footer>
 
     <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
