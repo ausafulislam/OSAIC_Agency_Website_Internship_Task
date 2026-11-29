@@ -19,7 +19,6 @@ A complete, multi-page creative agency website built with **HTML5, CSS3 and Vani
 - Live website: add the deployed URL before submission.
 - GitHub repository: [OSAIC_Agency_Website_Internship_Task](https://github.com/ausafulislam/OSAIC_Agency_Website_Internship_Task).
 - Submission report: [Devixo_Task_02_OASIC_Report.pdf](Report/Devixo_Task_02_OASIC_Report.pdf).
-- Reference internship portfolio: [devixo-internship-portfolio](https://github.com/ausafulislam/devixo-internship-portfolio).
 - Design system: [Report/oasic_design_system.md](Report/oasic_design_system.md).
 - Desktop screenshots: [Screenshots/Desktop](Screenshots/Desktop).
 - Mobile screenshots: [Screenshots/Mobile](Screenshots/Mobile).
