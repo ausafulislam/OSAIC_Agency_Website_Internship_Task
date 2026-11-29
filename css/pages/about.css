@@ -48,7 +48,7 @@
 }
 .intro-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 48px;
   padding: 72px 0;
 }
@@ -68,7 +68,7 @@
 }
 .mv-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   padding-bottom: 72px;
 }
@@ -104,7 +104,7 @@
 }
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
   text-align: center;
 }
@@ -129,7 +129,7 @@
 }
 .process-steps {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0;
   margin-top: 36px;
   border-top: 1px solid var(--line);
@@ -164,7 +164,7 @@
 }
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
   margin-top: 32px;
 }
@@ -199,9 +199,14 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+.intro-grid > *,
+.step,
+.team-info {
+  min-width: 0;
+}
 @media (max-width: 1024px) {
   .intro-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     padding: 52px 0;
   }
@@ -209,14 +214,14 @@
     max-width: 680px;
   }
   .mv-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;
   }
   .process-steps {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
   }
   .step {
@@ -228,7 +233,7 @@
     border-top: 0;
   }
   .team-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 }
@@ -281,8 +286,14 @@
   }
 }
 @media (max-width: 480px) {
+  .intro-grid h2,
+  .mv-card h3,
+  .step h3,
+  .team-info h3 {
+    overflow-wrap: anywhere;
+  }
   .process-steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .step {
     border-top: 1px solid var(--line);
@@ -291,7 +302,7 @@
     border-top: 0;
   }
   .team-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     max-width: 420px;
     margin-left: auto;
     margin-right: auto;

@@ -5,9 +5,9 @@
   const header = document.getElementById("siteHeader");
   const toggle = document.getElementById("menuToggle");
   const toggleLabel = toggle ? toggle.querySelector(".menu-toggle-label") : null;
-  const toggleIcon = toggle ? toggle.querySelector(".menu-toggle-icon") : null;
   const nav = document.getElementById("mainNav");
   const overlay = document.getElementById("navOverlay");
+  const closeButton = document.getElementById("navClose");
 
   const onScroll = () => {
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
@@ -23,11 +23,6 @@
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
     if (toggleLabel) toggleLabel.textContent = "MENU";
-    if (toggleIcon) {
-      toggleIcon.classList.remove("icon--close");
-      toggleIcon.classList.add("icon--menu");
-      toggleIcon.setAttribute("src", "assets/icons/menu.svg");
-    }
     document.body.classList.remove("nav-open");
     nav.removeAttribute("aria-modal");
     if (restoreFocus) toggle.focus();
@@ -41,14 +36,9 @@
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Close menu");
     if (toggleLabel) toggleLabel.textContent = "CLOSE";
-    if (toggleIcon) {
-      toggleIcon.classList.remove("icon--menu");
-      toggleIcon.classList.add("icon--close");
-      toggleIcon.setAttribute("src", "assets/icons/close.svg");
-    }
     nav.setAttribute("aria-modal", "true");
     document.body.classList.add("nav-open");
-    const first = nav.querySelector("a");
+    const first = closeButton || nav.querySelector("a");
     if (first) first.focus();
   };
 
@@ -64,6 +54,9 @@
     );
 
     if (overlay) overlay.addEventListener("click", () => closeMenu(true));
+
+    if (closeButton)
+      closeButton.addEventListener("click", () => closeMenu(true));
 
     document.addEventListener("keydown", (event) => {
       if (!nav.classList.contains("is-open")) return;

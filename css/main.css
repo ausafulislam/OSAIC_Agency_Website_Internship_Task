@@ -53,13 +53,17 @@
 }
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  max-width: 100%;
+  overflow-x: clip;
 }
 body {
   font-family: var(--font-body);
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
   transition:
     background 0.3s,
     color 0.3s;
@@ -433,8 +437,64 @@ button {
   line-height: 1;
 }
 .menu-toggle-icon {
-  width: 16px;
-  height: 16px;
+  position: relative;
+  width: 18px;
+  height: 14px;
+  flex: none;
+}
+.menu-toggle-icon > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transition:
+    top 0.25s var(--ease),
+    width 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+.menu-toggle-icon > span:first-child {
+  top: 3px;
+}
+.menu-toggle-icon > span:last-child {
+  top: 11px;
+  width: 68%;
+}
+.menu-toggle:hover .menu-toggle-icon > span:last-child {
+  width: 100%;
+}
+.menu-toggle.is-open .menu-toggle-icon > span:first-child {
+  top: 6px;
+  transform: rotate(45deg);
+}
+.menu-toggle.is-open .menu-toggle-icon > span:last-child {
+  top: 6px;
+  width: 100%;
+  transform: rotate(-45deg);
+}
+.nav-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  background: var(--bg);
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+}
+.nav-close:hover {
+  border-color: var(--accent);
+  background: var(--bg-soft);
+  transform: rotate(90deg);
 }
 .nav-overlay {
   position: fixed;
@@ -507,7 +567,7 @@ button {
 }
 .footer-top {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 48px;
   padding-bottom: 44px;
 }
@@ -581,6 +641,8 @@ button {
   letter-spacing: -0.04em;
   text-align: center;
   white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
   color: #fff;
   padding: 10px 0 18px;
   -webkit-user-select: none;
@@ -596,6 +658,7 @@ button {
 }
 .faq-q {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -606,6 +669,7 @@ button {
   font-size: 16px;
   font-weight: 600;
   min-height: 56px;
+  overflow-wrap: anywhere;
 }
 .faq-q .faq-icon {
   flex: none;

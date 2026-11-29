@@ -11,7 +11,7 @@
 }
 .service-block {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 48px;
   align-items: center;
   padding: 56px 0;
@@ -62,7 +62,7 @@
 .cap-list {
   list-style: none;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px 20px;
   margin-bottom: 26px;
 }
@@ -86,7 +86,7 @@
 }
 .process-mini {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
   margin-top: 32px;
 }
@@ -110,7 +110,7 @@
 }
 @media (max-width: 1024px) {
   .service-block {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
     padding: 44px 0;
   }
@@ -118,7 +118,7 @@
     order: 0;
   }
   .process-mini {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 768px) {
@@ -136,14 +136,14 @@
     font-size: 14px;
   }
   .cap-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
   .service-accordion {
     padding: 52px 0;
   }
   .process-mini {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin-top: 24px;
   }
@@ -158,8 +158,12 @@
   }
 }
 @media (max-width: 480px) {
+  .service-info h2,
+  .pm-step strong {
+    overflow-wrap: anywhere;
+  }
   .process-mini {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .pm-step {
     text-align: left;
