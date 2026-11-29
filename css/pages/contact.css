@@ -71,7 +71,7 @@
 }
 .social-row a:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
   border-color: var(--ink);
 }
 .contact-form {

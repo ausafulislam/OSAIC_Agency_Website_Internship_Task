@@ -1,39 +1,36 @@
 (() => {
+  const root = document.documentElement;
   const loader = document.getElementById("loader");
-  if (!loader) return;
 
-  const core = window.OASIC || {};
-  const get =
-    core.get ||
-    ((store, key) => {
-      try {
-        return window[store] ? window[store].getItem(key) : null;
-      } catch (e) {
-        return null;
-      }
-    });
-  const set =
-    core.set ||
-    ((store, key, value) => {
-      try {
-        if (window[store]) window[store].setItem(key, value);
-      } catch (e) {}
-    });
+  if (root.classList.contains("no-loader") || !loader) {
+    if (loader) loader.hidden = true;
+    root.classList.remove("is-loading");
+    root.classList.add("is-ready");
+    return;
+  }
+
   const num = document.getElementById("loaderNum");
   const bar = document.getElementById("loaderBar");
-  const safety = window.setTimeout(() => loader.classList.add("is-done"), 1800);
+  const core = window.OASIC || {};
+  const reduced = typeof core.reduced === "function" ? core.reduced() : false;
+  let done = false;
 
   const finish = () => {
+    if (done) return;
+    done = true;
     window.clearTimeout(safety);
+    window.clearTimeout(timer);
     loader.classList.add("is-done");
     loader.setAttribute("aria-hidden", "true");
-    set("sessionStorage", "oasic-loaded", "1");
+    root.classList.remove("is-loading");
+    root.classList.add("is-ready");
+    document.dispatchEvent(new CustomEvent("oasic:loaderdone"));
   };
 
-  const reduced = typeof core.reduced === "function" ? core.reduced() : false;
-  const seen = get("sessionStorage", "oasic-loaded") === "1";
+  const safety = window.setTimeout(finish, 1800);
+  let timer = null;
 
-  if (seen || reduced || typeof window.requestAnimationFrame !== "function") {
+  if (reduced || typeof window.requestAnimationFrame !== "function") {
     finish();
     return;
   }
@@ -44,10 +41,10 @@
     if (num) num.textContent = String(n);
     if (bar) bar.style.width = n + "%";
     if (n >= 100) {
-      window.setTimeout(finish, 180);
+      timer = window.setTimeout(finish, 180);
       return;
     }
-    window.setTimeout(tick, 55 + Math.random() * 60);
+    timer = window.setTimeout(tick, 55 + Math.random() * 60);
   };
   tick();
 })();

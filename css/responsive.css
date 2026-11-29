@@ -1,6 +1,6 @@
 @media (min-width: 1800px) {
   :root {
-    --container: 1440px;
+    --container: 1360px;
   }
 }
 @media (max-width: 1024px) {

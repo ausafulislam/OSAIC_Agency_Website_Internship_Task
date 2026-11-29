@@ -224,6 +224,16 @@
 .video-modal.is-open .video-modal-box {
   transform: none;
 }
+.video-modal-media {
+  background: #000;
+  aspect-ratio: 16/9;
+}
+.video-modal-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .video-modal-placeholder {
   aspect-ratio: 16/9;
   display: flex;
@@ -276,55 +286,15 @@
   background: var(--accent);
 }
 .logos {
-  padding: 30px 0 38px;
+  padding: 14px 0;
   border-bottom: 1px solid var(--line);
 }
-.marquee {
-  overflow: hidden;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 3%,
-    #000 97%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 3%,
-    #000 97%,
-    transparent
-  );
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  backface-visibility: hidden;
-  animation: marquee 30s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-.marquee-group {
+.logo-strip {
   display: flex;
   align-items: center;
-  gap: 56px;
-  padding-right: 56px;
-  flex: none;
-}
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
+  justify-content: center;
+  gap: 12px;
+  min-height: 30px;
 }
 .logo {
   display: inline-flex;
@@ -823,9 +793,16 @@
     width: 68px;
     height: 68px;
   }
-  .marquee-group {
-    gap: 36px;
-    padding-right: 36px;
+  .logos {
+    padding: 12px 0;
+  }
+  .logo-strip {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    min-height: 0;
+  }
+  .logo {
+    min-height: 28px;
   }
   .projects {
     padding: 40px 0 52px;
@@ -880,6 +857,38 @@
 @media (max-width: 420px) {
   .hero-title {
     font-size: 32px;
+  }
+  .logos {
+    padding: 10px 0;
+  }
+  .logo-strip {
+    gap: 6px 8px;
+  }
+  .logo {
+    gap: 6px;
+  }
+  .logo i {
+    width: 12px;
+    height: 12px;
+  }
+  .logo-paperz {
+    font-size: 13px;
+  }
+  .logo-dorfus {
+    font-size: 18px;
+  }
+  .logo-martino,
+  .logo-square,
+  .logo-gobona {
+    font-size: 14px;
+  }
+  .logo-martino i {
+    width: 2px;
+    height: 14px;
+  }
+  .logo-square i {
+    width: 10px;
+    height: 10px;
   }
   .play-btn {
     width: 62px;

@@ -19,6 +19,9 @@
   const frame = document.getElementById("videoFrame");
   const modal = document.getElementById("videoModal");
   const closeBtn = document.getElementById("videoClose");
+  const modalMedia = document.getElementById("videoModalMedia");
+  const placeholder = document.getElementById("videoModalPlaceholder");
+  const video = document.getElementById("showreelVideo");
   let lastFocus = null;
   let previousOverflow = "";
   let hiddenStates = [];
@@ -30,6 +33,20 @@
     document.body.style.overflow = "hidden";
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
+    const src = frame && frame.getAttribute("data-video-src");
+    const ready = frame && frame.getAttribute("data-video-ready") === "true";
+    if (ready && src && modalMedia && placeholder && video) {
+      if (video.getAttribute("src") !== src) video.setAttribute("src", src);
+      modalMedia.hidden = false;
+      placeholder.hidden = true;
+      try {
+        const playing = video.play();
+        if (playing && typeof playing.catch === "function") playing.catch(() => {});
+      } catch (e) {}
+    } else {
+      if (modalMedia) modalMedia.hidden = true;
+      if (placeholder) placeholder.hidden = false;
+    }
     hiddenStates = Array.prototype.filter
       .call(
         document.body.children,
@@ -48,6 +65,11 @@
     if (!modal || !modal.classList.contains("is-open")) return;
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
+    if (video) {
+      try {
+        video.pause();
+      } catch (e) {}
+    }
     document.body.style.overflow = previousOverflow;
     hiddenStates.forEach((item) => {
       const node = item[0];

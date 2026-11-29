@@ -29,6 +29,23 @@
             h.setAttribute("data-theme", "dark");
           }
         } catch (e) {}
+        var n = null;
+        try {
+          n = performance.getEntriesByType("navigation")[0];
+        } catch (e) {}
+        var t = n && n.type;
+        var same = false;
+        try {
+          same =
+            !!document.referrer &&
+            new URL(document.referrer).origin === location.origin;
+        } catch (e) {}
+        var show = !n || t === "reload" || (!same && t !== "back_forward");
+        if (show) {
+          h.classList.add("is-loading");
+        } else {
+          h.classList.add("no-loader", "is-ready");
+        }
       })();
     </script>
     <noscript
@@ -44,17 +61,34 @@
           max-height: none !important;
         }
         .main-nav {
+          position: static !important;
+          width: auto !important;
+          height: auto !important;
+          padding: 0 !important;
+          overflow: visible !important;
+          transform: none !important;
           opacity: 1 !important;
           visibility: visible !important;
           pointer-events: auto !important;
         }
+        .menu-toggle {
+          display: none !important;
+        }
       </style></noscript
     >
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="assets/fonts/inter/inter-latin-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/manrope/manrope-latin-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="css/main.css" />
     <link rel="stylesheet" href="css/pages/services.css" />
@@ -73,15 +107,7 @@
       <div class="container header-inner">
         <a href="index.html" class="brand" aria-label="OASIC home">
           <span class="brand-mark" aria-hidden="true"
-            ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M5 19L19 5M19 5H9M19 5V15"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              /></svg
-          ></span>
+            ><img class="icon icon--arrow-up-right" src="assets/icons/arrow-up-right.svg" alt="" aria-hidden="true" width="18" height="18"></span>
           <span>OASIC</span>
         </a>
         <nav class="main-nav" id="mainNav" aria-label="Primary">
@@ -104,11 +130,13 @@
             aria-expanded="false"
             aria-controls="mainNav"
           >
-            <span></span><span></span>
+            <span class="menu-toggle-label">MENU</span>
+            <img class="icon icon--menu menu-toggle-icon" src="assets/icons/menu.svg" alt="" aria-hidden="true" width="16" height="16">
           </button>
         </div>
       </div>
     </header>
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
 
     <main id="main">
       <section class="page-hero">
@@ -299,14 +327,7 @@
           <div class="faq-item">
             <button class="faq-q" aria-expanded="false">
               How long does a typical project take?<span class="faq-icon"
-                ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 5V19M5 12H19"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  /></svg
-              ></span>
+              ><img class="icon icon--plus" src="assets/icons/plus.svg" alt="" aria-hidden="true" width="14" height="14"></span>
             </button>
             <div class="faq-a">
               <p>
@@ -319,14 +340,7 @@
           <div class="faq-item">
             <button class="faq-q" aria-expanded="false">
               What do you need from us to start?<span class="faq-icon"
-                ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 5V19M5 12H19"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  /></svg
-              ></span>
+              ><img class="icon icon--plus" src="assets/icons/plus.svg" alt="" aria-hidden="true" width="14" height="14"></span>
             </button>
             <div class="faq-a">
               <p>
@@ -338,14 +352,7 @@
           <div class="faq-item">
             <button class="faq-q" aria-expanded="false">
               Do you work with startups or enterprises?<span class="faq-icon"
-                ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 5V19M5 12H19"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  /></svg
-              ></span>
+              ><img class="icon icon--plus" src="assets/icons/plus.svg" alt="" aria-hidden="true" width="14" height="14"></span>
             </button>
             <div class="faq-a">
               <p>
@@ -357,14 +364,7 @@
           <div class="faq-item">
             <button class="faq-q" aria-expanded="false">
               Can you redesign our existing brand?<span class="faq-icon"
-                ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 5V19M5 12H19"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  /></svg
-              ></span>
+              ><img class="icon icon--plus" src="assets/icons/plus.svg" alt="" aria-hidden="true" width="14" height="14"></span>
             </button>
             <div class="faq-a">
               <p>
@@ -397,15 +397,7 @@
               href="contact.html"
               class="circle-arrow circle-arrow--orange circle-arrow--lg"
               aria-label="Start your design journey"
-              ><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M7 17L17 7M17 7H8M17 7V16"
-                  stroke="#fff"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                /></svg
-            ></a>
+              ><img class="icon icon--arrow-up-right" src="assets/icons/arrow-up-right.svg" alt="" aria-hidden="true" width="20" height="20"></a>
           </div>
         </div>
         <div class="footer-right">
@@ -427,15 +419,7 @@
     </footer>
 
     <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M12 19V5M12 5L6 11M12 5L18 11"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+      <img class="icon icon--arrow-up" src="assets/icons/arrow-up.svg" alt="" aria-hidden="true" width="16" height="16">
     </button>
 
     <script src="js/core.js"></script>
