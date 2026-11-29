@@ -8,6 +8,42 @@
   const nav = document.getElementById("mainNav");
   const overlay = document.getElementById("navOverlay");
   const closeButton = document.getElementById("navClose");
+  let lockedScrollY = null;
+
+  const focusWithoutScroll = (element) => {
+    if (!element) return;
+    try {
+      element.focus({ preventScroll: true });
+    } catch (e) {
+      element.focus();
+    }
+  };
+
+  const lockScroll = () => {
+    lockedScrollY = window.scrollY || root.scrollTop || 0;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${lockedScrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+    document.body.classList.add("nav-open");
+  };
+
+  const unlockScroll = () => {
+    if (lockedScrollY === null) return;
+    const y = lockedScrollY;
+    document.body.classList.remove("nav-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    lockedScrollY = null;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    root.style.scrollBehavior = previousBehavior;
+  };
 
   const onScroll = () => {
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
@@ -23,9 +59,9 @@
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
     if (toggleLabel) toggleLabel.textContent = "MENU";
-    document.body.classList.remove("nav-open");
+    unlockScroll();
     nav.removeAttribute("aria-modal");
-    if (restoreFocus) toggle.focus();
+    if (restoreFocus) focusWithoutScroll(toggle);
   };
 
   const openMenu = () => {
@@ -37,9 +73,9 @@
     toggle.setAttribute("aria-label", "Close menu");
     if (toggleLabel) toggleLabel.textContent = "CLOSE";
     nav.setAttribute("aria-modal", "true");
-    document.body.classList.add("nav-open");
+    lockScroll();
     const first = closeButton || nav.querySelector("a");
-    if (first) first.focus();
+    focusWithoutScroll(first);
   };
 
   if (toggle && nav) {
